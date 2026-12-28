@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#11101b">
+  <title>Olympus Reels Pro — Fortune of the Gods</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/engine.io/engine.io.js"></script>
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="topbar">
+    <a class="brand" href="/"><span class="brand-mark">Ω</span><span>OLYMPUS <b>REELS PRO</b><small>FORTUNE OF THE GODS</small></span></a>
+    <div class="top-actions"><span class="mode-pill">● DEMO · VIRTUAL CREDITS</span><a href="/admin.html" class="dashboard-link">Supplier dashboard ↗</a></div>
+  </header>
+  <main class="shell">
+    <section class="hero">
+      <div class="eyebrow">THE DIVINE REELS AWAIT</div>
+      <h1>Fortune favors<br><em>the fearless.</em></h1>
+      <p>Ascend to Olympus. Spin the reels. Awaken the power of the gods.</p>
+    </section>
+    <section class="game-card">
+      <div class="game-top"><div><span class="game-label">OLYMPUS TEMPLE</span><h2>THE GODS' TREASURY</h2></div><div class="jackpot"><small>MYTHIC PRIZE · DEMO</small><strong>✦ 250,000</strong></div></div>
+      <div class="reel-frame">
+        <div class="reel-glow"></div>
+        <div class="reels" id="reels" aria-label="Slot reels">
+          <div class="reel-column"><div class="symbol">⚡</div><div class="symbol">🦅</div><div class="symbol">🏛️</div></div>
+          <div class="reel-column"><div class="symbol">🔱</div><div class="symbol">🪽</div><div class="symbol">🎼</div></div>
+          <div class="reel-column"><div class="symbol">🦉</div><div class="symbol">⚡</div><div class="symbol">🍇</div></div>
+          <div class="reel-column"><div class="symbol">🏛️</div><div class="symbol">🦅</div><div class="symbol">🔱</div></div>
+          <div class="reel-column"><div class="symbol">🎼</div><div class="symbol">🪽</div><div class="symbol">⚡</div></div>
+        </div>
+        <div class="payline-indicator">20 PAYLINES</div>
+      </div>
+      <div class="status-line" id="status" role="status">Connecting to the divine realm…</div>
+      <div class="control-panel">
+        <div class="balance-box"><small>DEMO BALANCE</small><strong id="balance">10,000</strong><span>VIRTUAL CREDITS</span></div>
+        <div class="bet-control"><small>BET PER SPIN</small><div class="bet-buttons"><button id="betDown" aria-label="Decrease bet">−</button><strong id="bet">100</strong><button id="betUp" aria-label="Increase bet">+</button></div></div>
+        <button class="spin-button" id="spin" disabled><span>✦</span> SPIN <small>ENTER</small></button>
+      </div>
+      <div class="bonus-line"><span>✧ FREE SPINS <b id="freeSpins">0</b></span><span>✧ ROUNDS <b id="rounds">0</b></span><button id="reset" class="reset-button">Reset demo balance</button></div>
+    </section>
+    <section class="feature-row">
+      <div><span>⚡</span><b>PHOENIX WILD</b><small>Wild substitutes for regular symbols</small></div>
+      <div><span>🏛️</span><b>TEMPLE SCATTER</b><small>3 or more award 10 free spins</small></div>
+      <div><span>✦</span><b>20 PAYLINES</b><small>Wins count from left to right</small></div>
+    </section>
+    <footer>For entertainment and product demonstration only. Virtual credits have no cash value and cannot be purchased, transferred or redeemed. No real-money wagering is available.</footer>
+  </main>
+  <script src="/game.js"></script>
+</body>
+</html>
