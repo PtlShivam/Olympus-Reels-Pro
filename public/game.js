@@ -47,9 +47,12 @@
       const column = document.createElement("div"); column.className = "reel-column";
       for (let row = 0; row < 3; row++) {
         const id = data.grid[row][col];
-        const cell = document.createElement("div"); cell.className = "symbol";
-        cell.textContent = icons[id] || "✦"; cell.title = labels[id] || id;
-        if (data.wins.some(w => w.count > col && PAYLINE_ROWS[w.line - 1][col] === row)) cell.classList.add("win");
+        const cell = document.createElement("div");
+        const winning = data.wins.some(w => w.count > col && PAYLINE_ROWS[w.line - 1][col] === row);
+        cell.className = "symbol symbol-" + id + (winning ? " win" : "");
+        cell.style.setProperty("--reel-delay", (col * 115 + row * 35) + "ms");
+        cell.title = labels[id] || id;
+        cell.innerHTML = '<span class="symbol-aura"></span><span class="symbol-glyph">' + (icons[id] || "✦") + '</span><span class="symbol-name">' + (labels[id] || id) + '</span>';
         column.appendChild(cell);
       }
       reels.appendChild(column);
@@ -58,7 +61,22 @@
     let message = data.payout > 0 ? "✦ YOU WON " + data.payout.toLocaleString() + " VIRTUAL CREDITS! ✦" : "The gods are silent this time. Try again!";
     if (data.freeSpinsAwarded) message += " " + data.freeSpinsAwarded + " FREE SPINS AWARDED!";
     if (data.usedFreeSpin) message = "FREE SPIN · " + message;
-    status(message); spinning = false; $("spin").disabled = !connected;
+    status(message);
+    if (data.payout > 0) celebrate(data.payout);
+    spinning = false; $("spin").disabled = !connected;
+  }
+  function celebrate(amount) {
+    const frame = $("reels").closest(".reel-frame");
+    frame.classList.remove("celebrate"); void frame.offsetWidth; frame.classList.add("celebrate");
+    const layer = document.createElement("div"); layer.className = "spark-burst";
+    for (let i = 0; i < 26; i++) {
+      const spark = document.createElement("i");
+      spark.style.setProperty("--angle", (i * 13.846) + "deg");
+      spark.style.setProperty("--distance", (55 + (i % 5) * 19) + "px");
+      spark.style.setProperty("--spark-delay", (i % 6) * 28 + "ms");
+      layer.appendChild(spark);
+    }
+    frame.appendChild(layer); setTimeout(() => layer.remove(), 1250);
   }
   const PAYLINE_ROWS = [[1,1,1,1,1],[0,0,0,0,0],[2,2,2,2,2],[0,1,2,1,0],[2,1,0,1,2],[0,0,1,2,2],[2,2,1,0,0],[1,0,0,0,1],[1,2,2,2,1],[0,1,1,1,0],[2,1,1,1,2],[1,0,1,2,1],[1,2,1,0,1],[0,1,0,1,0],[2,1,2,1,2],[0,2,2,2,0],[2,0,0,0,2],[1,1,0,1,1],[1,1,2,1,1],[0,2,1,0,2]];
   function spin() {
