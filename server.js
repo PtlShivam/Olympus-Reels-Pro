@@ -1,7 +1,7 @@
 const http = require("node:http");
 const fs = require("node:fs");
 const path = require("node:path");
-const { Engine } = require("engine.io");
+const { Server } = require("engine.io");
 const crypto = require("node:crypto");
 
 const PORT = Number(process.env.PORT || 3000);
@@ -84,6 +84,7 @@ function handleMessage(socket, raw) {
   if (msg.type === "hello") {
     return send(socket, { type: "welcome", sessionId: socket.id, credits: session.credits, freeSpins: session.freeSpins, mode: "VIRTUAL_CREDITS_ONLY" });
   }
+  if (msg.type === "reset") { Object.assign(session, { credits: 10000, spins: 0, wins: 0, freeSpins: 0 }); return send(socket, { type: "welcome", sessionId: socket.id, credits: session.credits, freeSpins: session.freeSpins, mode: "VIRTUAL_CREDITS_ONLY" }); }
   if (msg.type !== "spin") return send(socket, { type: "error", message: "Unknown game action." });
   const bet = Math.max(10, Math.min(500, Math.floor(Number(msg.bet) || 10)));
   if (session.freeSpins <= 0 && session.credits < bet) return send(socket, { type: "error", message: "Not enough demo credits. Reset your demo balance to continue." });
@@ -135,8 +136,8 @@ const server = http.createServer((req, res) => {
     res.end(data);
   });
 });
-const engine = new Engine({ pingInterval: 25000, pingTimeout: 20000 });
-engine.attach(server, { path: "/engine.io/" });
+const engine = new Server({ pingInterval: 25000, pingTimeout: 20000, path: "/engine.io/" });
+engine.attach(server);
 engine.on("connection", socket => {
   getSession(socket);
   socket.on("message", raw => handleMessage(socket, raw));
