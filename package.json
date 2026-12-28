@@ -1,0 +1,17 @@
+{
+  "name": "olympus-reels-pro",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Virtual-credit Engine.IO slot game and B2B supplier demonstration",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "engine.io": "^6.6.4"
+  }
+}
