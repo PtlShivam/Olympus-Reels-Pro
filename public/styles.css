@@ -40,3 +40,30 @@
 .bet-buttons button{transition:transform .15s,background .15s}.bet-buttons button:hover{transform:scale(1.1);background:#49364a}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition:none!important}}
 @media(max-width:650px){.symbol-glyph{font-size:clamp(27px,7vw,37px)}.symbol-name{font-size:6px;letter-spacing:.5px}}
+
+/* Cinematic Olympus upgrade */
+body{background:radial-gradient(ellipse at 50% 20%,#34304b 0,#15182a 43%,#080a13 100%)}
+.topbar{backdrop-filter:blur(16px);background:#0d0d18d9;border-bottom-color:#e4c77f26}
+.sound-toggle{border:1px solid #c69a5055;border-radius:30px;background:#ffffff08;color:#e4d2a7;padding:8px 11px;font:700 9px Manrope;letter-spacing:1px;cursor:pointer}
+.hero h1{text-shadow:0 8px 38px #0009;letter-spacing:1px}.hero h1 em{text-shadow:0 0 35px #e6c77f40}
+.game-card{border-radius:20px;background:linear-gradient(145deg,#2b2941,#121525 60%,#201c31);box-shadow:0 32px 100px #0009,inset 0 1px #fff3}
+.game-heading h2 em{color:#e4c77f;font-style:normal}
+.reel-frame{padding:16px 15px 12px;border-radius:13px;background:radial-gradient(ellipse at 50% 0%,#51445b 0,#1b1a2d 46%,#090b16 100%);box-shadow:inset 0 0 55px #000e,0 0 0 5px #0d0e19,0 0 0 6px #c59a4a77,0 12px 32px #0009}
+.frame-corner{position:absolute;width:14px;height:14px;border-color:#f2d99b;border-style:solid;z-index:4;opacity:.9}.corner-tl{top:6px;left:6px;border-width:1px 0 0 1px}.corner-tr{top:6px;right:6px;border-width:1px 1px 0 0}.corner-bl{bottom:6px;left:6px;border-width:0 0 1px 1px}.corner-br{bottom:6px;right:6px;border-width:0 1px 1px 0}
+.reel-topline{display:flex;justify-content:space-between;margin:0 5px 12px;color:#9d97aa;font:700 8px Cinzel;letter-spacing:2px}
+.reels.spinning{filter:blur(1.6px) saturate(1.35)}.reels.spinning .symbol{animation:reel-scroll .18s linear infinite alternate;filter:brightness(1.2)}
+.reels.spinning .reel-column:nth-child(2) .symbol{animation-delay:-.06s}.reels.spinning .reel-column:nth-child(3) .symbol{animation-delay:-.12s}.reels.spinning .reel-column:nth-child(4) .symbol{animation-delay:-.03s}.reels.spinning .reel-column:nth-child(5) .symbol{animation-delay:-.09s}
+@keyframes reel-scroll{from{transform:translateY(-7px) scaleY(.97);filter:blur(1px)}to{transform:translateY(7px) scaleY(1.03);filter:blur(2px)}}
+.reel-bottomline{padding-top:12px;color:#d1b16d;text-align:center;font:700 8px Cinzel;letter-spacing:2.5px}
+.symbol{border-radius:9px;box-shadow:inset 0 1px #fff4,inset 0 -15px 25px #080711a8,0 5px 12px #0009}.symbol-glyph{font-size:clamp(34px,5vw,52px);filter:drop-shadow(0 5px 6px #000c)}.symbol-name{font-size:7px;letter-spacing:1.2px}
+.symbol:after{content:"";position:absolute;top:-60%;left:-80%;width:42%;height:220%;transform:rotate(25deg);background:linear-gradient(90deg,transparent,#fff2,transparent);animation:tile-shimmer 5.5s ease-in-out infinite}
+@keyframes tile-shimmer{0%,75%,100%{left:-80%}88%{left:140%}}
+.reel-frame.celebrate{animation:frame-celebrate .48s ease-in-out 2}
+@keyframes frame-celebrate{50%{box-shadow:inset 0 0 70px #f7d77b66,0 0 0 5px #0d0e19,0 0 0 6px #ffe2a0,0 0 55px #f7d77b88}}
+.pantheon{margin:24px 0 0;padding:19px 20px;border:1px solid #ffffff18;border-radius:13px;background:#101321c9;backdrop-filter:blur(12px)}
+.pantheon-heading{display:flex;justify-content:space-between;align-items:center;color:#e0c27f;font:700 10px Cinzel;letter-spacing:2px;margin-bottom:14px}.pantheon-heading span{font:700 7px Manrope;color:#858397;letter-spacing:1px}
+.pantheon-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}.pantheon-grid>div{display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px;padding:10px 5px;border:1px solid #ffffff13;border-radius:8px;background:linear-gradient(145deg,#252439,#151827)}
+.pantheon-grid b{font-size:27px;filter:drop-shadow(0 3px 5px #000)}.pantheon-grid strong{font:700 8px Cinzel;color:#f0d99e;letter-spacing:.7px}.pantheon-grid small{font-size:7px;color:#9d9bac}
+.spin-button{min-height:68px;position:relative;overflow:hidden}.spin-button:active:not(:disabled){transform:scale(.98)}
+@media(max-width:650px){.top-actions{gap:7px}.sound-toggle{font-size:7px;padding:7px}.reel-topline{font-size:7px}.symbol-glyph{font-size:clamp(27px,7vw,38px)}.pantheon{padding:14px 9px}.pantheon-grid{grid-template-columns:repeat(3,1fr)}.pantheon-grid>div{padding:9px 4px}}
+@media(prefers-reduced-motion:reduce){.reels.spinning .symbol,.symbol:after{animation:none!important}}
